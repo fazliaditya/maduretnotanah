@@ -1,0 +1,91 @@
+/* Terraloka — penyesuaian akhir: pop-up objek, analisis spasial, arah, ekspor. */
+.map-workspace .left-panel { width:min(360px,calc(100vw - 28px)); }
+.map-workspace .map-top-controls {
+  left:auto; right:20px; top:18px; transform:none;
+  max-width:calc(100% - 410px);
+}
+.map-workspace .map-legend-floating {left:390px;max-width:300px;}
+.map-workspace .right-panel,.map-workspace #reopenRight,.attribute-drawer,#openTableButton {display:none!important;}
+.map-workspace .leaflet-bottom.leaflet-right {right:0!important;display:block!important;}
+.map-workspace .leaflet-control-zoom {margin-right:18px;margin-bottom:24px;}
+.spatial-accordion{color:#dcecf9;}
+.spatial-accordion>summary {display:flex;gap:10px;align-items:center;list-style:none;cursor:pointer;min-height:46px;}
+.spatial-accordion>summary::-webkit-details-marker{display:none;}
+.spatial-accordion>summary .spatial-icon{
+  flex:0 0 33px;height:33px;border-radius:9px;display:grid;place-items:center;
+  background:#122d48;color:#79cbff;border:1px solid #254765;font-size:19px;
+}
+.spatial-accordion>summary span:nth-child(2){min-width:0;flex:1;display:flex;flex-direction:column;gap:4px;}
+.spatial-accordion>summary strong{font-size:12px;color:#f2f8ff;font-weight:700;}
+.spatial-accordion>summary small{font-size:10px;color:#839fb7;line-height:1.4;}
+.spatial-chevron{font-size:18px;color:#8aa8c1;transition:transform .2s;}
+.spatial-accordion[open] .spatial-chevron{transform:rotate(180deg);}
+.spatial-body {display:flex;flex-direction:column;gap:9px;padding-top:14px;}
+.spatial-body label,.subtle-input-label {color:#aec5d8;font-size:10px;font-weight:650;letter-spacing:.02em;display:block;}
+.spatial-body select,.spatial-body input,.export-menu input,.digitize-body input#digitizeExportName{
+  display:block;width:100%;max-width:100%;min-width:0;min-height:38px;padding:9px 10px;
+  background:#101d2b;border:1px solid rgba(151,190,222,.23);border-radius:8px;
+  color:#eef7ff;font-family:inherit;font-size:11px;outline:none;
+}
+.spatial-body select:focus,.spatial-body input:focus,.export-menu input:focus {border-color:#62b1ea;}
+.spatial-field-group{display:flex;flex-direction:column;gap:9px;}
+.spatial-field-group[hidden],.spatial-body [hidden]{display:none!important;}
+.spatial-primary{width:100%;border:none;border-radius:9px;min-height:39px;padding:10px 12px;
+ background:linear-gradient(115deg,#1d69a4,#2b91c7);color:white;font-weight:750;font-size:11px;
+ cursor:pointer;display:flex;align-items:center;justify-content:space-between;}
+.spatial-primary:disabled{opacity:.6;cursor:wait;}
+.spatial-summary {display:flex;flex-direction:column;gap:7px;background:#0c1929;padding:12px;
+ border:1px solid rgba(142,181,215,.18);border-radius:9px;color:#a8c2d9;line-height:1.55;font-size:11px;overflow-wrap:anywhere;}
+.spatial-summary strong {font-size:13px;color:#f3f9ff;}
+.spatial-summary small {font-size:10px;color:#89a6be;}
+.spatial-count-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:5px;}
+.spatial-count {display:flex;align-items:center;gap:5px;flex-wrap:wrap;font-size:10px;color:#bad1e6;}
+.spatial-count i{width:8px;height:8px;flex:0 0 8px;border-radius:2px;}
+.spatial-count strong {font-size:10px;color:#f8fbff;}
+.analysis-result-list{max-height:210px;overflow-y:auto;display:flex;flex-direction:column;gap:6px;}
+.spatial-hit{display:flex;flex-direction:column;gap:3px;text-align:left;padding:10px;border:1px solid #1f3650;background:#111e2e;border-radius:8px;color:#e8f4ff;cursor:pointer;}
+.spatial-hit b{font-size:11px;}.spatial-hit small,.spatial-more{font-size:10px;line-height:1.4;color:#98b3c9;}
+.spatial-hit:hover{border-color:#3887c0;background:#17314b;}
+.spatial-actions{display:flex;gap:7px;}
+.spatial-actions button{min-width:0;flex:1;background:#122437;border:1px solid #294159;border-radius:8px;color:#bad8ed;min-height:37px;padding:7px;font-size:10px;cursor:pointer;}
+.spatial-actions button:disabled{opacity:.45;cursor:not-allowed;}
+.spatial-actions button.active {border-color:#60b8eb;color:#fff;background:#174264;}
+.spatial-route-status{border-left:2px solid #3ea1d7;background:#10283c;color:#b5d5ed;padding:8px 10px;font-size:10px;line-height:1.45;border-radius:5px;}
+.spatial-note{margin:3px 0;color:#86a1b6;font-size:10px;line-height:1.55;}
+/* Leaflet popup menggantikan panel kanan. */
+.terraloka-feature-popup .leaflet-popup-content-wrapper,.leaflet-popup-content-wrapper {
+ background:#0a1828;color:#eaf5ff;border:1px solid #2e4c65;
+ border-radius:12px;box-shadow:0 12px 36px rgba(0,0,0,.35);
+}
+.terraloka-feature-popup .leaflet-popup-tip,.leaflet-popup-tip {background:#0a1828;}
+.terraloka-feature-popup .leaflet-popup-content {width:min(300px,65vw)!important;max-width:330px;margin:17px 18px;}
+.leaflet-popup-content .popup-heading{font-size:16px;color:#fff;font-weight:750;line-height:1.35;overflow-wrap:anywhere;margin:0 0 3px;}
+.leaflet-popup-content .popup-sub {font-size:10px;color:#8eb3d1;line-height:1.4;margin-bottom:12px;}
+.leaflet-popup-content .popup-attrs{display:flex;flex-direction:column;gap:0;max-height:280px;overflow:auto;border-top:1px solid #284056;}
+.leaflet-popup-content .popup-row{padding:9px 0;display:flex;align-items:flex-start;justify-content:space-between;gap:12px;border-bottom:1px solid #223c53;font-size:11px;line-height:1.4;}
+.leaflet-popup-content .popup-row span{color:#9bb9d0;flex:0 0 44%;}
+.leaflet-popup-content .popup-row b{color:#edf6ff;flex:1;text-align:right;overflow-wrap:anywhere;font-weight:650;}
+.leaflet-popup-content .popup-edit{margin-top:12px;width:100%;padding:10px 12px;border:1px solid #377eab;background:#143c5d;color:#cdefff;border-radius:8px;font-size:11px;font-weight:700;cursor:pointer;}
+.parcel-quick-edit{display:flex;flex-direction:column;gap:7px;min-width:220px;}
+.parcel-quick-edit h3{font-size:14px;color:#eef9ff;margin:0 0 6px;}
+.parcel-quick-edit label{font-size:11px;color:#a6c6dd;}
+.parcel-quick-edit input{padding:9px 10px;min-height:38px;background:#112a40;color:#f5faff;border-radius:7px;border:1px solid #47708c;}
+.parcel-quick-edit p{font-size:10px;color:#9db7cd;line-height:1.55;margin:3px 0 5px;}
+.parcel-quick-edit small{color:#ffb093;}.popup-edit-actions{display:flex;gap:8px;}
+.popup-edit-actions button{flex:1;padding:9px;border-radius:7px;border:1px solid #4d6880;background:#162f46;color:#eef7ff;cursor:pointer;}
+.popup-edit-actions button[type=submit]{background:#2477b5;border-color:#288ac7;}
+.export-menu{min-width:210px;padding:10px;gap:6px;}
+.export-menu .subtle-input-label{padding:4px 3px;}
+.export-menu input{min-height:34px;margin-bottom:5px;}
+.digitize-download-title{margin-top:10px;}
+#digitizeExportName{margin:0 0 9px;}
+@media (max-width: 1120px) {
+ .map-workspace .map-top-controls {right:13px;top:12px;max-width:calc(100% - 395px);}
+ .map-workspace .map-legend-floating{left:auto;right:10px;bottom:80px;max-width:260px;}
+}
+@media (max-width: 760px){
+ .map-workspace .map-top-controls{left:auto;right:10px;width:auto;max-width:calc(100% - 20px);transform:none;}
+ .map-workspace .map-legend-floating{right:10px;left:auto;bottom:75px;max-width:220px;}
+ .map-workspace .left-panel{width:min(340px,calc(100vw - 22px));}
+ .spatial-count-grid{grid-template-columns:1fr 1fr;}
+}

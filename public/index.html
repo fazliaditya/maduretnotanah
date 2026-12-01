@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#050a14" />
+  <meta name="description" content="Sistem informasi geospasial persil tanah Desa Maduretno." />
+  <title>Peta Persil Tanah — Desa Maduretno</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="anonymous" />
+  <link rel="stylesheet" href="/app.css" />
+  <link rel="stylesheet" href="/revision.css" />
+  <link rel="stylesheet" href="/digitasi.css" />
+  <link rel="stylesheet" href="/spatial.css" />
+  <link rel="stylesheet" href="/clean.css" />
+</head>
+<body>
+  <div id="homeView" class="view is-visible">
+    <header class="home-header">
+      <!-- Wordmark removed from the public header. -->
+      <nav class="home-nav" aria-label="Navigasi utama">
+        <!-- Navigation label removed from the public header. -->
+      </nav>
+      <div class="home-actions">
+        <button class="nav-login" id="navLogin">Masuk</button>
+        <button class="nav-cta" id="navExplore">Buka peta <span>↗</span></button>
+      </div>
+      <button class="mobile-nav-toggle" id="mobileNavToggle" aria-label="Buka menu">☰</button>
+    </header>
+
+    <main id="home">
+      <section class="fire-hero clean-home">
+        <div class="starfield" aria-hidden="true"></div>
+        <div class="hero-globe-wrap" aria-hidden="true"><div class="hero-orbit orbit-a"></div><div class="hero-orbit orbit-b"></div><div class="hero-globe"><div class="globe-clouds"></div><div class="globe-shade"></div></div><div class="globe-halo"></div></div>
+        <div class="hero-content clean-hero-content">
+          <div class="hero-copy">
+            <h1>Peta Persil Tanah<br /><em>Desa Maduretno</em></h1>
+            <p class="hero-lead">Sistem informasi geospasial untuk menelusuri bidang tanah, memeriksa atribut persil, melihat penggunaan lahan, mengukur luas, serta mengelola data spasial dalam satu peta.</p>
+            <div class="hero-cta-row">
+              <button class="primary-cta" id="heroStart">Masuk ke ruang peta <span>↗</span></button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <section id="loginView" class="view login-view">
+    <div class="login-backdrop" aria-hidden="true">
+      <a class="brand" href="#" id="loginHome" tabindex="-1" aria-label="Kembali ke beranda"></a>
+      <div class="auth-art-globe"></div>
+      <div class="auth-story">
+        <span class="auth-story-kicker">TERRALOKA · WEBGIS</span>
+        <h2>Ruang data, <em>lebih dekat.</em></h2>
+        <p>Jelajahi bidang tanah dan informasi geospasial Desa Maduretno dalam satu ruang kerja.</p>
+        <span class="auth-story-footer">SISTEM INFORMASI GEOSPASIAL</span>
+      </div>
+    </div>
+    <div class="login-panel">
+      <button class="back-home" id="backHome" type="button">← Kembali ke beranda</button>
+      <div class="auth-shell">
+        <div class="login-kicker">AKSES PENGGUNA</div>
+        <h1 id="authTitle">Selamat datang.</h1>
+        <p id="authSubtitle" class="auth-subtitle">Masuk untuk membuka ruang kerja peta.</p>
+        <div class="auth-tabs" role="tablist" aria-label="Pilihan akses">
+          <button type="button" id="showLoginTab" class="active" role="tab" aria-selected="true">Masuk</button>
+          <button type="button" id="showRegisterTab" role="tab" aria-selected="false">Buat akun</button>
+        </div>
+        <form id="loginForm" class="login-card">
+          <label for="loginEmail">Alamat email</label>
+          <input id="loginEmail" type="email" autocomplete="username" placeholder="nama@contoh.com" required />
+          <label for="loginPassword">Kata sandi</label>
+          <div class="password-wrap">
+            <input id="loginPassword" type="password" autocomplete="current-password" placeholder="Masukkan kata sandi" required />
+            <button type="button" id="togglePassword" aria-label="Tampilkan kata sandi">Lihat</button>
+          </div>
+          <div id="loginError" class="form-error" role="alert"></div>
+          <button id="loginSubmit" class="primary-cta login-submit" type="submit">Masuk ke sistem <span>↗</span></button>
+          <p class="auth-form-note">Akun Admin dan Superadmin diberikan oleh pengelola sistem.</p>
+        </form>
+        <form id="registerForm" class="login-card" hidden>
+          <label for="registerName">Nama lengkap</label>
+          <input id="registerName" type="text" autocomplete="name" minlength="2" maxlength="120" placeholder="Nama lengkap Anda" required />
+          <label for="registerEmail">Alamat email</label>
+          <input id="registerEmail" type="email" autocomplete="email" maxlength="190" placeholder="nama@contoh.com" required />
+          <label for="registerRole">Jenis akun</label>
+          <select id="registerRole" required>
+            <option value="guest">Tamu, melihat peta</option>
+            <option value="user">Pengguna, analisis dan unduh data</option>
+          </select>
+          <label for="registerPassword">Kata sandi</label>
+          <div class="password-wrap">
+            <input id="registerPassword" type="password" autocomplete="new-password" minlength="8" maxlength="128" placeholder="Minimal 8 karakter" required />
+            <button type="button" id="toggleRegisterPassword" aria-label="Tampilkan kata sandi">Lihat</button>
+          </div>
+          <label for="registerConfirm">Konfirmasi kata sandi</label>
+          <input id="registerConfirm" type="password" autocomplete="new-password" minlength="8" maxlength="128" placeholder="Ulangi kata sandi" required />
+          <div id="registerError" class="form-error" role="alert"></div>
+          <button id="registerSubmit" class="primary-cta login-submit" type="submit">Buat akun <span>↗</span></button>
+          <p class="auth-form-note">Pendaftaran hanya tersedia untuk Tamu dan Pengguna. Peran Admin dan Superadmin tidak dapat dipilih.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section id="appView" class="view app-view">
+    <header class="app-header"><a class="brand" href="#" id="appHome" aria-label="Kembali ke halaman utama"></a><div class="workspace-label"><span>RUANG PETA</span><strong>Desa Maduretno</strong></div><div class="app-header-right"><label class="global-search" data-capability="search" aria-label="Pencarian data persil"><span>⌕</span><input id="globalSearch" type="search" placeholder="Cari NIB, nomor hak, atau toponimi..." autocomplete="off"/><kbd>ENTER</kbd><div id="searchResults" class="search-results"></div></label><button class="user-chip" id="userChip"><span id="userAvatar">S</span><span><b id="userName">Super Administrator</b><small id="userRole">SUPERADMIN</small></span></button><button id="logoutButton" class="logout-button" title="Keluar" aria-label="Keluar dari sistem">Keluar</button></div></header>
+    <div class="map-workspace">
+      <div id="map" aria-label="Peta interaktif persil tanah"></div>
+      <aside class="firelens-panel left-panel">
+        <div class="panel-heading"><div><span class="panel-kicker">PANEL PETA</span><h2>Layer dan alat peta</h2></div><button class="panel-collapse" id="collapseLeft" title="Tutup panel">−</button></div><div id="roleAccessNote" class="role-access-note" aria-live="polite"></div>
+        <div class="panel-section clean-layers-section">
+          <div class="section-label"><span>LAYER DATA</span><button id="refreshLayers" title="Muat ulang layer">Muat ulang</button></div>
+          <input id="layerSearch" type="search" placeholder="Cari nama atau jenis layer" autocomplete="off" aria-label="Cari layer" />
+          <div class="clean-layer-toolbar"><span id="layerCount">Memuat layer</span><div><button id="layersShowAll" type="button">Tampilkan semua</button><button id="layersHideAll" type="button">Sembunyikan semua</button></div></div>
+          <div id="layerList" class="layer-list"><div class="loading-line">Memuat layer...</div></div>
+          <button id="uploadButton" class="panel-action upload-action" data-can-upload data-capability="manageLayers">Tambah layer</button>
+        </div>
+        <div class="panel-section digitize-section" data-capability="digitize">
+          <details id="digitizeDetails" class="digitize-details">
+            <summary class="digitize-summary">
+              <span class="digitize-summary-icon" aria-hidden="true">✎</span>
+              <span class="digitize-summary-copy"><strong>Digitasi peta</strong><small>Gambar objek &amp; unduh hasil</small></span>
+              <span id="digitizeCountBadge" class="digitize-count">0</span>
+              <span class="digitize-chevron" aria-hidden="true">⌄</span>
+            </summary>
+            <div class="digitize-body">
+              <p class="digitize-help">Pilih jenis geometri, lalu klik pada peta. Garis memerlukan minimal 2 titik; poligon minimal 3 titik.</p>
+              <div class="digitize-tools" aria-label="Alat digitasi">
+                <button type="button" class="digitize-tool" data-digitize-tool="point" title="Digitasi titik"><span>●</span><b>Titik</b></button>
+                <button type="button" class="digitize-tool" data-digitize-tool="line" title="Digitasi garis"><span>╱</span><b>Garis</b></button>
+                <button type="button" class="digitize-tool" data-digitize-tool="polygon" title="Digitasi poligon"><span>⬡</span><b>Poligon</b></button>
+                <button type="button" class="digitize-tool" data-digitize-tool="edit" title="Edit simpul objek terpilih"><span>⌁</span><b>Edit</b></button>
+              </div>
+              <div id="digitizeStatus" class="digitize-status" role="status">Pilih alat untuk mulai menggambar.</div>
+              <div class="digitize-draft-actions">
+                <button type="button" id="digitizeUndo" disabled>↶ Urungkan titik</button>
+                <button type="button" id="digitizeFinish" disabled>Selesaikan</button>
+                <button type="button" id="digitizeCancel" disabled>Batal</button>
+              </div>
+              <div class="digitize-fields">
+                <label for="digitizeName">Nama objek</label>
+                <input id="digitizeName" type="text" maxlength="100" placeholder="Contoh: Batas persil baru" autocomplete="off" />
+                <label for="digitizeDescription">Keterangan</label>
+                <textarea id="digitizeDescription" maxlength="500" rows="2" placeholder="Catatan opsional mengenai objek..."></textarea>
+                <button type="button" id="digitizeSaveAttributes" disabled>Simpan atribut objek terpilih</button>
+              </div>
+              <div class="digitize-list-heading"><strong>Hasil digitasi</strong><span id="digitizeCountText">0 objek</span></div>
+              <div id="digitizeObjectList" class="digitize-object-list"><p>Belum ada objek yang didigitasi.</p></div>
+              <div class="digitize-list-actions">
+                <button type="button" id="digitizeDeleteSelected" disabled>Hapus terpilih</button>
+                <button type="button" id="digitizeClearAll" disabled>Bersihkan semua</button>
+              </div>
+              <div class="digitize-download-title">UNDUH HASIL DIGITASI</div>
+              <label class="subtle-input-label" for="digitizeExportName">Nama file hasil digitasi</label>
+              <input id="digitizeExportName" type="text" maxlength="90" placeholder="Contoh: digitasi_maduretno" autocomplete="off" />
+              <div class="digitize-exports">
+                <button type="button" data-digitize-export="geojson" disabled>GeoJSON</button>
+                <button type="button" data-digitize-export="shp" disabled>SHP ZIP</button>
+                <button type="button" data-digitize-export="kml" disabled>KML</button>
+              </div>
+              <p class="digitize-footnote">Hasil digambar dalam sistem koordinat WGS 84, disimpan otomatis di browser untuk akun ini. Unduh berkas untuk menyimpan salinan permanen.</p>
+            </div>
+          </details>
+        </div>
+        <div class="panel-section spatial-panel-section" data-capability="search">
+          <details class="spatial-accordion" id="spatialAnalysisDetails">
+            <summary><span class="spatial-icon">◫</span><span><strong>Analisis spasial</strong><small>Luas, hak tanah, penggunaan lahan, fasilitas, jalan, dan zona</small></span><span class="spatial-chevron">⌄</span></summary>
+            <div class="spatial-body">
+              <label for="analysisType">Jenis analisis</label>
+              <select id="analysisType" aria-label="Pilih jenis analisis spasial">
+                <optgroup label="Karakteristik bidang"><option value="area">Klasifikasi luas bidang tanah</option><option value="rights">Status hak atas tanah</option><option value="area_check">Perbandingan luas hak dan luas geometri</option></optgroup>
+                <optgroup label="Pemanfaatan dan zonasi"><option value="perjas">Hak Milik pada perdagangan dan jasa</option><option value="landuse">Persil berdasarkan penggunaan lahan</option><option value="zones">Persil berdasarkan Zona Nilai Tanah</option></optgroup>
+                <optgroup label="Aksesibilitas dan kedekatan"><option value="school">Jarak bidang tanah ke sekolah</option><option value="facilities">Jarak bidang tanah ke fasilitas toponimi</option><option value="roads">Jarak bidang tanah ke jaringan jalan</option></optgroup>
+              </select>
+              <div id="perjasInputs" class="spatial-field-group analysis-mode-group" data-analyses="perjas" hidden>
+                <label for="perjasBand">Klasifikasi luas geometri</label>
+                <select id="perjasBand"><option value="under120">Di bawah 120 m²</option><option value="0-60">0–&lt;60 m²</option><option value="60-120">60–&lt;120 m²</option><option value="120-250">120–&lt;250 m²</option><option value="250plus">≥250 m²</option><option value="all">Semua klasifikasi</option></select>
+              </div>
+              <div id="schoolInputs" class="spatial-field-group analysis-mode-group" data-analyses="school" hidden>
+                <label for="schoolSelect">Sekolah rujukan</label><select id="schoolSelect"><option value="">Semua sekolah terdekat</option></select>
+                <label for="schoolOwnership">Status hak</label><select id="schoolOwnership"><option value="all">Seluruh bidang persil</option><option value="milik">Hanya Hak Milik</option></select>
+                <label for="schoolBand">Klasifikasi jarak</label><select id="schoolBand"><option value="within100">Maksimal 100 meter</option><option value="0-50">0–50 m</option><option value="50-100">&gt;50–100 m</option><option value="100-200">&gt;100–200 m</option><option value="200plus">&gt;200 m</option><option value="all">Semua klasifikasi</option></select>
+              </div>
+              <div id="areaInputs" class="spatial-field-group analysis-mode-group" data-analyses="area" hidden>
+                <label for="areaOwnership">Status hak</label><select id="areaOwnership" class="analysis-owner-select"></select>
+                <label for="areaBand">Klasifikasi luas</label><select id="areaBand"><option value="all">Semua kelas luas</option><option value="under120">Di bawah 120 m²</option><option value="0-60">Di bawah 60 m²</option><option value="60-120">60 hingga kurang dari 120 m²</option><option value="120-250">120 hingga kurang dari 250 m²</option><option value="250plus">250 m² atau lebih</option></select>
+              </div>
+              <div id="rightsInputs" class="spatial-field-group analysis-mode-group" data-analyses="rights" hidden>
+                <label for="rightsBand">Klasifikasi status hak</label><select id="rightsBand"><option value="all">Semua status hak</option><option value="Hak Milik">Hak Milik</option><option value="Hak Pakai">Hak Pakai</option><option value="Tidak tercatat">Belum tercatat</option></select>
+              </div>
+              <div id="areaCheckInputs" class="spatial-field-group analysis-mode-group" data-analyses="area_check" hidden>
+                <label for="areaCheckOwnership">Status hak</label><select id="areaCheckOwnership" class="analysis-owner-select"></select>
+                <label for="areaCheckBand">Selisih luas hak dan geometri</label><select id="areaCheckBand"><option value="all">Semua kelas selisih</option><option value="0-5pct">0 hingga 5 persen</option><option value="5-15pct">Lebih dari 5 hingga 15 persen</option><option value="15pluspct">Lebih dari 15 persen</option><option value="Tidak ada data luas">Luas hak belum tercatat</option></select>
+              </div>
+              <div id="landuseInputs" class="spatial-field-group analysis-mode-group" data-analyses="landuse" hidden>
+                <label for="landuseCategory">Jenis penggunaan lahan</label><select id="landuseCategory"><option value="all">Semua penggunaan lahan</option></select>
+                <label for="landuseOwnership">Status hak</label><select id="landuseOwnership" class="analysis-owner-select"></select>
+              </div>
+              <div id="facilityInputs" class="spatial-field-group analysis-mode-group" data-analyses="facilities" hidden>
+                <label for="facilityCategory">Kategori toponimi</label><select id="facilityCategory"><option value="all">Semua jenis fasilitas</option></select>
+                <label for="facilityOwnership">Status hak</label><select id="facilityOwnership" class="analysis-owner-select"></select>
+                <label for="facilityBand">Klasifikasi jarak</label><select id="facilityBand" class="analysis-distance-select"></select>
+              </div>
+              <div id="roadsInputs" class="spatial-field-group analysis-mode-group" data-analyses="roads" hidden>
+                <label for="roadOwnership">Status hak</label><select id="roadOwnership" class="analysis-owner-select"></select>
+                <label for="roadBand">Klasifikasi jarak jalan</label><select id="roadBand" class="analysis-distance-select"></select>
+              </div>
+              <div id="zonesInputs" class="spatial-field-group analysis-mode-group" data-analyses="zones" hidden>
+                <label for="zoneCategory">Kelas Zona Nilai Tanah</label><select id="zoneCategory"><option value="all">Semua kelas zona</option></select>
+                <label for="zoneOwnership">Status hak</label><select id="zoneOwnership" class="analysis-owner-select"></select>
+              </div>
+              <button type="button" id="runSpatialAnalysis" class="spatial-primary">Jalankan analisis <span>↗</span></button>
+              <div id="analysisSummary" class="spatial-summary" aria-live="polite">Pilih kategori dan jalankan analisis.</div>
+              <div id="analysisResults" class="analysis-result-list"></div>
+              <label for="analysisExportName">Nama berkas hasil analisis</label>
+              <input id="analysisExportName" type="text" maxlength="90" autocomplete="off" placeholder="Nama unduhan dapat diubah" />
+              <label for="analysisFormat">Format unduhan</label>
+              <select id="analysisFormat" aria-label="Format berkas analisis"><option value="geojson">GeoJSON</option><option value="shp">Shapefile ZIP</option><option value="xlsx">Excel XLSX</option><option value="csv">CSV</option></select>
+              <div class="spatial-actions"><button type="button" id="analysisDownload" disabled>Unduh hasil analisis</button><button type="button" id="clearSpatialAnalysis" disabled>Bersihkan</button></div>
+              <p class="spatial-note">Analisis menggunakan data yang tersedia pada sistem. Luas geometri dihitung dalam m², sedangkan jarak merupakan jarak lurus pada sistem koordinat metrik. Kelas zona mengikuti atribut ZNT dan bukan taksiran harga bidang.</p>
+            </div>
+          </details>
+        </div>
+        <div class="panel-section spatial-panel-section">
+          <details class="spatial-accordion" id="navigationDetails">
+            <summary><span class="spatial-icon">↗</span><span><strong>Penunjuk arah desa</strong><small>Toponimi dan jaringan jalan lokal</small></span><span class="spatial-chevron">⌄</span></summary>
+            <div class="spatial-body">
+              <label for="navigationDestination">Tujuan dari data toponimi</label><select id="navigationDestination"><option value="">Memuat tujuan...</option></select>
+              <p class="spatial-note">Tentukan lokasi keberangkatan dengan klik pada peta atau gunakan posisi perangkat.</p>
+              <div class="spatial-actions"><button type="button" id="navigationPickStart">Pilih awal di peta</button><button type="button" id="navigationMyLocation">Lokasi saya</button></div>
+              <div id="navigationStartText" class="spatial-route-status">Titik berangkat belum dipilih.</div>
+              <button type="button" id="navigationRoute" class="spatial-primary">Cari rute melalui jalan <span>↗</span></button>
+              <div id="navigationResult" class="spatial-summary" aria-live="polite">Peta rute ditampilkan setelah memilih tujuan dan titik awal.</div>
+              <div class="spatial-actions"><button type="button" id="navigationGoogle">Buka Google Maps</button><button type="button" id="navigationClear">Hapus rute</button></div>
+              <p class="spatial-note">Rute lokal mengikuti jaringan jalan dari data unggahan, tanpa kondisi lalu lintas. Segmen penghubung dari posisi ke jalan ditampilkan putus-putus.</p>
+            </div>
+          </details>
+        </div>
+        <div class="panel-section" data-capability="measure"><div class="section-label"><span>PENGUKURAN</span><span class="section-tag">INTERAKTIF</span></div><div class="tool-grid"><button class="map-tool" data-tool="area"><span>⬠</span><b>Ukur luas bidang</b><small>1 klik pada poligon</small></button><button class="map-tool" data-tool="distance"><span>↔</span><b>Ukur jarak</b><small>Pilih titik di peta</small></button></div><div class="measure-readout" id="measureReadout"><span>HASIL PENGUKURAN</span><strong>Belum ada pengukuran</strong><small>Aktifkan alat, lalu pilih bidang pada peta.</small></div><div class="measure-actions"><button id="finishMeasure" disabled>Selesaikan</button><button id="clearMeasure">Hapus</button></div></div>
+        <div class="panel-section"><div class="section-label"><span>PETA DASAR</span><span class="section-tag">Zoom tinggi tetap terlihat</span></div><div class="basemap-switch"><button class="basemap-option active" data-basemap="satellite"><span>Citra satelit</span></button><button class="basemap-option" data-basemap="osm"><span>OpenStreetMap</span></button></div></div>
+      </aside>
+      <button id="reopenLeft" class="reopen-panel" aria-label="Buka panel layer">☰</button>
+      <div class="map-top-controls"><button id="zoomToData" title="Zoom ke seluruh data">◎</button><button id="locateMe" title="Lokasi saya">⌖</button><div class="export-wrap" data-capability="export"><button id="exportButton" data-can-export title="Ekspor data" aria-label="Ekspor data">Ekspor</button><div id="exportMenu" class="export-menu"><label class="subtle-input-label" for="downloadLayerName">Nama berkas unduhan</label><input id="downloadLayerName" type="text" maxlength="100" placeholder="Nama layer unduhan" autocomplete="off"/><button data-export="geojson">GeoJSON</button><button data-export="shp">Shapefile ZIP</button><button data-export="xlsx">Excel XLSX</button><button data-export="csv">CSV</button></div></div><button id="usersButton" data-superadmin data-capability="manageUsers" title="Pengelolaan pengguna" aria-label="Pengelolaan pengguna">Pengguna</button></div>
+      <div class="digitize-map-bar" id="digitizeMapBar" hidden aria-live="polite">
+        <span id="digitizeMapStatus">Klik pada peta untuk menggambar.</span>
+        <div class="digitize-map-actions">
+          <button type="button" id="digitizeMapUndo" disabled>Urungkan</button>
+          <button type="button" id="digitizeMapFinish" disabled>Selesaikan</button>
+          <button type="button" id="digitizeMapCancel">Batal</button>
+        </div>
+      </div>
+      <div class="map-hint" id="mapHint" role="status">Pilih bidang untuk melihat atributnya.</div>
+    </div>
+  </section>
+
+  <div id="uploadModal" class="modal-backdrop"><div class="modal-card"><div class="modal-heading"><div><span class="panel-kicker">TAMBAH DATA SPASIAL</span><h2>Impor layer baru</h2></div><button class="close-button" data-close-modal="uploadModal">×</button></div><p>Unggah Shapefile dalam satu arsip ZIP (.shp, .shx, .dbf, .prj) atau GeoJSON. Sistem akan membaca atribut dan mengonversi koordinat ke EPSG:4326.</p><form id="uploadForm"><label for="layerNameInput">Nama layer</label><input id="layerNameInput" type="text" placeholder="Contoh: Persil Desa Baru" maxlength="160"/><label for="spatialFile">Berkas spasial</label><input id="spatialFile" type="file" accept=".zip,.geojson,.json" required/><div id="uploadError" class="form-error"></div><div class="modal-actions"><button type="button" class="secondary-button" data-close-modal="uploadModal">Batal</button><button id="uploadSubmit" class="primary-cta" type="submit">Impor layer <span>↗</span></button></div></form></div></div>
+
+  <div id="usersModal" class="modal-backdrop"><div class="modal-card modal-wide"><div class="modal-heading"><div><span class="panel-kicker">ADMINISTRASI AKUN</span><h2>Pengguna sistem</h2></div><button class="close-button" data-close-modal="usersModal">×</button></div><div class="users-layout"><form id="createUserForm" class="create-user-form"><h3>Tambah pengguna</h3><label>Nama lengkap</label><input id="newUserName" required minlength="2"/><label>Email</label><input id="newUserEmail" type="email" required/><label>Kata sandi</label><input id="newUserPassword" type="password" required minlength="8"/><label>Peran</label><select id="newUserRole"><option value="admin">Admin</option><option value="user">Pengguna</option><option value="guest">Tamu</option></select><div id="userFormError" class="form-error"></div><button class="primary-cta" type="submit">Buat akun <span>↗</span></button></form><div class="users-list-wrap"><h3>Daftar akun</h3><div id="usersList">Memuat pengguna...</div></div></div></div></div>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin="anonymous"></script>
+  <script src="/app.js"></script>
+  <script src="/digitasi.js"></script>
+  <script src="/spatial.js"></script>
+</body>
+</html>

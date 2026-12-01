@@ -1,0 +1,123 @@
+/* Terraloka — digitasi peta, palet biru tua sesuai halaman beranda. */
+.digitize-section { padding: 0 !important; }
+.digitize-details { min-width: 0; }
+.digitize-summary {
+  list-style: none; display: flex; align-items: center; gap: 11px;
+  cursor: pointer; padding: 14px 15px; min-height: 72px;
+  user-select: none; transition: background .18s ease;
+}
+.digitize-summary::-webkit-details-marker { display: none; }
+.digitize-summary:hover, .digitize-details[open] > .digitize-summary { background: rgba(59,125,177,.10); }
+.digitize-summary-icon { display: grid; place-items: center; flex: 0 0 35px;
+  width: 35px; height: 35px; font-size: 20px; border-radius: 9px;
+  background: rgba(75,156,219,.14); color: #92d0f9; border: 1px solid rgba(103,179,229,.24); }
+.digitize-summary-copy { display: flex; flex-direction: column; gap: 3px; min-width: 0; flex: 1; }
+.digitize-summary-copy strong { color: #e9f4ff; font-size: 12px; line-height: 1.3; }
+.digitize-summary-copy small { color: #8fa9be; font-size: 10px; line-height: 1.35; }
+.digitize-count { min-width: 23px; padding: 3px 6px; text-align: center;
+  color: #acd8f4; font-size: 10px; font-weight: 800; border-radius: 7px;
+  background: rgba(88,162,216,.13); border: 1px solid rgba(126,188,231,.18); }
+.digitize-chevron { color: #92a8c0; font-size: 17px; transform-origin: center; transition: transform .15s; }
+.digitize-details[open] .digitize-chevron { transform: rotate(180deg); }
+.digitize-body { padding: 4px 14px 17px; border-top: 1px solid rgba(158,195,222,.1); min-width: 0; }
+.digitize-help,.digitize-footnote { margin: 9px 0 11px; color: #91aabf; font-size: 10px; line-height: 1.6; }
+.digitize-tools { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 6px; }
+.digitize-tool { min-width: 0; min-height: 61px; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 5px; padding: 7px 2px;
+  border: 1px solid rgba(139,175,204,.18); background: rgba(255,255,255,.035);
+  border-radius: 9px; color: #aec4d7; cursor: pointer; }
+.digitize-tool span { color: #a1cdee; font-size: 23px; line-height: 1; }
+.digitize-tool b { font-size: 10px; font-weight: 650; }
+.digitize-tool:hover { border-color: rgba(115,187,241,.5); background: rgba(44,123,182,.14); }
+.digitize-tool.is-active { background: rgba(36,130,196,.20); border-color: #61b6ee;
+  color: #f5fbff; box-shadow: inset 0 0 0 1px rgba(88,166,220,.09); }
+.digitize-status { margin: 11px 0; padding: 10px 11px;
+  border: 1px solid rgba(84,154,213,.21); border-radius: 8px;
+  background: rgba(37,92,139,.11); color: #c2d8e9;
+  line-height: 1.55; font-size: 10px; overflow-wrap: anywhere; }
+.digitize-draft-actions { display: grid; grid-template-columns: 1.3fr 1fr .65fr; gap: 5px; }
+.digitize-draft-actions button, .digitize-list-actions button, .digitize-exports button,
+#digitizeSaveAttributes, .digitize-map-actions button {
+  min-width: 0; border-radius: 8px; padding: 9px 5px;
+  background: rgba(134,176,210,.055); border: 1px solid rgba(140,180,210,.20);
+  font-size: 10px; font-weight: 650; color: #c7dcec;
+  cursor: pointer; white-space: normal; line-height: 1.3;
+}
+.digitize-draft-actions button:hover:not(:disabled), .digitize-list-actions button:hover:not(:disabled),
+.digitize-exports button:hover:not(:disabled),#digitizeSaveAttributes:hover:not(:disabled),
+.digitize-map-actions button:hover:not(:disabled) {
+  background: rgba(66,141,197,.19); border-color: rgba(105,190,241,.65);
+}
+.digitize-draft-actions button:disabled,.digitize-list-actions button:disabled,
+.digitize-exports button:disabled,#digitizeSaveAttributes:disabled,.digitize-map-actions button:disabled {
+  cursor: not-allowed; opacity: .36;
+}
+#digitizeFinish, #digitizeMapFinish { background: #1e79b6; border-color: #3799d9; color: #fff; }
+.digitize-fields { display: flex; flex-direction: column; gap: 6px; margin-top: 15px; }
+.digitize-fields label { color: #a9bfd3; font-size: 10px; font-weight: 650; margin-top: 4px; }
+.digitize-fields input, .digitize-fields textarea {
+  width: 100%; min-width: 0; border-radius: 8px; border: 1px solid rgba(145,182,213,.24);
+  background: rgba(6,17,30,.84); color: #eaf4fd; padding: 9px 10px;
+  line-height: 1.45; font-size: 11px; font-family: inherit; outline: none;
+}
+.digitize-fields textarea { resize: vertical; min-height: 58px; }
+.digitize-fields input:focus, .digitize-fields textarea:focus {
+  border-color: #68b7eb; box-shadow: 0 0 0 2px rgba(76,156,219,.13);
+}
+#digitizeSaveAttributes { margin-top: 3px; }
+.digitize-list-heading { display: flex; align-items: center; justify-content: space-between;
+  padding: 15px 0 8px; gap: 8px; color: #dce9f4; font-size: 11px; }
+.digitize-list-heading span { font-size: 10px; color: #91aabe; }
+.digitize-object-list { display: flex; flex-direction: column; gap: 6px; max-height: 190px; overflow-y: auto; }
+.digitize-object-list > p { padding: 12px 9px; margin: 0; font-size: 10px; color: #91a8bb;
+  background: rgba(255,255,255,.025); border: 1px dashed rgba(165,196,220,.13);
+  border-radius: 8px; }
+.digitize-object { display: flex; min-width: 0; align-items: center; gap: 10px;
+  text-align: left; padding: 9px; border: 1px solid rgba(140,182,211,.14);
+  background: rgba(255,255,255,.026); border-radius: 8px; cursor: pointer; color: #d3e5f4; }
+.digitize-object:hover,.digitize-object.is-selected { border-color: rgba(112,195,246,.65);
+  background: rgba(46,115,170,.14); }
+.digitize-object > span:nth-child(2) { display: flex; flex-direction: column; flex: 1; min-width: 0; gap: 2px; }
+.digitize-object strong { font-size: 11px; font-weight: 650; overflow-wrap: anywhere; }
+.digitize-object small { font-size: 10px; color: #91aabc; }
+.digitize-object > b { font-size: 16px; color: #9cbedb; }
+.digitize-object-dot { flex: 0 0 10px; width: 10px; height: 10px; border-radius: 50%;
+  background: #7bd5e7; box-shadow: 0 0 0 2px rgba(123,213,231,.12); }
+.digitize-object-dot.digitize-linestring { background: #ffc078; border-radius: 2px; }
+.digitize-object-dot.digitize-polygon { background: #50d6aa; border-radius: 2px; }
+.digitize-list-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; padding-top: 9px; }
+.digitize-list-actions button { color: #f5b5b1; }
+.digitize-download-title { margin: 17px 0 9px; color: #91acc2; letter-spacing: .11em;
+  font-size: 9px; font-weight: 750; }
+.digitize-exports { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 6px; }
+.digitize-exports button { min-height: 35px; color: #b9e3f9; border-color: rgba(93,172,227,.35); }
+.digitize-footnote { margin-bottom: 0; font-size: 9px; }
+.digitize-map-bar[hidden] { display: none !important; }
+.digitize-map-bar {
+  position: absolute; z-index: 712; right: 63px; bottom: 20px;
+  display: flex; flex-direction: column; gap: 9px; width: min(280px,calc(100vw - 32px));
+  padding: 12px; border-radius: 11px; border: 1px solid rgba(118,186,235,.36);
+  color: #e2f4ff; background: rgba(7,23,38,.96); box-shadow: 0 10px 32px rgba(0,0,0,.35);
+  backdrop-filter: blur(14px);
+}
+#digitizeMapStatus { font-size: 11px; line-height: 1.5; }
+.digitize-map-actions { display: grid; grid-template-columns: 1fr 1fr .65fr; gap: 6px; }
+.digitize-map-actions button { font-size: 10px; min-height: 33px; }
+#map.digitize-map-active { cursor: crosshair; }
+#map.digitize-map-active .leaflet-interactive { cursor: crosshair; }
+.digitize-vertex-icon { background: none; border: 0; }
+.digitize-vertex-icon span { display: block; width: 14px; height: 14px; margin: 2px;
+  background: #fff; border: 3px solid #168bcc; border-radius: 50%;
+  box-shadow: 0 0 0 2px rgba(7,22,34,.8),0 2px 8px rgba(0,0,0,.4); cursor: grab; }
+.map-legend-floating .digitize-legend-swatch { flex: 0 0 22px; width: 22px; height: 10px;
+  border: 2px solid #50d6aa; border-radius: 3px; background: rgba(80,214,170,.25); }
+@media (max-width: 1250px) {
+  .digitize-map-bar { right: 60px; }
+}
+@media (max-width: 1120px) {
+  .digitize-map-bar { right: 12px; bottom: 72px; width: min(295px,calc(100vw - 24px)); }
+  .map-workspace .digitize-map-bar:not([hidden]) { display: flex !important; }
+}
+@media (max-width: 760px) {
+  .digitize-map-bar { bottom: 66px; right: 9px; padding: 10px; }
+}
